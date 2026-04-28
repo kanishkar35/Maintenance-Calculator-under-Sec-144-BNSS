@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FinSight Legal — BNSS s.144 Maintenance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --navy:#0f1f3d;
+  --navy2:#1a3260;
+  --navy-faint:#0f1f3d0d;
+  --gold:#b5893a;
+  --gold-light:#d4aa5e;
+  --gold-faint:#b5893a15;
+  --parchment:#f5efe3;
+  --parchment2:#ede4d3;
+  --cream:#faf7f1;
+  --ink:#1c1812;
+  --ink2:#3d3320;
+  --muted:#8a7d65;
+  --border:#d9ceba;
+  --border2:#c8b99a;
+  --green:#1e5c3a;
+  --green-faint:#1e5c3a12;
+  --red:#7a1e1e;
+  --red-faint:#7a1e1e10;
+  --result-dark:#0a1628;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--parchment);color:var(--ink);min-height:100vh;overflow-x:hidden}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:260px;
+  background:var(--navy);display:flex;flex-direction:column;
+  overflow-y:auto;z-index:100;
+}
+#sidebar::-webkit-scrollbar{width:4px}
+#sidebar::-webkit-scrollbar-track{background:transparent}
+#sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:2px}
+
+.brand-block{
+  padding:28px 24px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  flex-shrink:0;
+}
+.brand-name{
+  font-family:'Playfair Display',serif;font-size:20px;
+  color:var(--gold-light);line-height:1.2;margin-bottom:6px;
+}
+.brand-sub{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:rgba(255,255,255,0.3);text-transform:uppercase;
+  letter-spacing:0.12em;
+}
+
+.nav-section{padding:20px 16px 8px}
+.nav-label{
+  font-family:'DM Mono',monospace;font-size:9px;
+  color:rgba(255,255,255,0.25);text-transform:uppercase;
+  letter-spacing:0.12em;margin-bottom:8px;display:block;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:6px;cursor:pointer;
+  margin-bottom:2px;transition:all 0.15s ease;
+  color:rgba(255,255,255,0.5);font-size:13px;
+  font-family:'DM Sans',sans-serif;user-select:none;
+}
+.nav-item:hover{
+  background:rgba(255,255,255,0.06);
+  color:rgba(255,255,255,0.85);
+}
+.nav-item.active{
+  background:rgba(181,137,58,0.18);
+  color:var(--gold-light);
+}
+.nav-icon{font-size:15px;flex-shrink:0}
+
+.sidebar-spacer{flex:1}
+
+.corpus-badge{
+  margin:16px;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);border-radius:8px;
+  padding:14px 16px;
+}
+.corpus-badge-num{
+  font-family:'Playfair Display',serif;font-size:28px;
+  color:var(--gold-light);line-height:1;display:block;
+  margin-bottom:2px;
+}
+.corpus-badge-label{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:rgba(255,255,255,0.3);text-transform:uppercase;
+  letter-spacing:0.08em;display:block;margin-bottom:12px;
+}
+.corpus-badge-avg{
+  display:flex;align-items:baseline;gap:4px;margin-top:8px;
+}
+.corpus-badge-avg-num{
+  font-family:'Playfair Display',serif;font-size:20px;
+  color:var(--gold-light);
+}
+.corpus-badge-avg-label{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:rgba(255,255,255,0.3);text-transform:uppercase;
+}
+
+.api-key-block{
+  margin:0 16px 16px;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);border-radius:8px;
+  padding:14px 16px;
+}
+.api-key-label{
+  font-family:'DM Mono',monospace;font-size:9px;
+  text-transform:uppercase;letter-spacing:0.1em;
+  color:rgba(255,255,255,0.25);display:block;margin-bottom:8px;
+}
+#apiKey{
+  width:100%;background:rgba(0,0,0,0.2);
+  border:1px solid rgba(255,255,255,0.1);border-radius:4px;
+  padding:8px 10px;font-family:'DM Mono',monospace;font-size:11px;
+  color:rgba(255,255,255,0.7);outline:none;
+  transition:border-color 0.2s;
+}
+#apiKey::placeholder{color:rgba(255,255,255,0.2)}
+#apiKey:focus{border-color:var(--gold)}
+.key-status{
+  display:flex;align-items:center;gap:6px;
+  margin-top:8px;font-family:'DM Mono',monospace;font-size:11px;
+  color:rgba(255,255,255,0.35);
+}
+.key-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#555;flex-shrink:0;transition:background 0.2s;
+}
+.key-status.active .key-dot{background:#4ade80}
+.key-status.active{color:#4ade80}
+
+/* ── MAIN ── */
+#main{margin-left:260px;min-height:100vh;background:var(--parchment)}
+
+.panel{display:none}
+.panel.on{display:block}
+
+.panel-header{
+  padding:40px 56px 0;max-width:916px;
+}
+.eyebrow{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:12px;
+}
+.eyebrow-line{
+  width:20px;height:1px;background:var(--gold);flex-shrink:0;
+}
+.eyebrow-text{
+  font-family:'DM Mono',monospace;font-size:10px;
+  text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);
+}
+.panel-title{
+  font-family:'Playfair Display',serif;font-size:32px;
+  font-weight:500;color:var(--ink);margin-bottom:8px;line-height:1.2;
+}
+.panel-desc{
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  color:var(--muted);max-width:520px;line-height:1.7;
+  margin-bottom:36px;
+}
+.panel-rule{
+  height:1px;background:var(--border);
+  margin:0 56px 36px;max-width:804px;
+}
+.panel-content{
+  padding:0 56px 80px;max-width:916px;
+}
+
+/* ── CORPUS STATS STRIP ── */
+.stats-strip{
+  display:flex;background:white;border:1px solid var(--border);
+  border-radius:8px;margin-bottom:28px;overflow:hidden;
+}
+.stats-cell{
+  flex:1;padding:16px 22px;border-right:1px solid var(--border);
+  text-align:center;
+}
+.stats-cell:last-child{border-right:none}
+.stats-num{
+  font-family:'Playfair Display',serif;font-size:22px;
+  color:var(--navy);display:block;line-height:1;margin-bottom:4px;
+}
+.stats-label{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;
+}
+
+/* ── FORM CARD ── */
+.form-card{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:10px;padding:36px 40px;margin-bottom:28px;
+}
+.card-title{
+  font-family:'Playfair Display',serif;font-size:17px;
+  color:var(--ink);margin-bottom:4px;
+}
+.card-desc{
+  font-family:'DM Sans',sans-serif;font-size:13px;
+  color:var(--muted);margin-bottom:28px;padding-bottom:20px;
+  border-bottom:1px solid var(--border);line-height:1.6;
+}
+.field-label{
+  display:block;font-family:'DM Sans',sans-serif;
+  font-size:11px;font-weight:500;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;
+}
+.field-wrap{margin-bottom:0}
+input[type=text],input[type=number],select,textarea{
+  width:100%;padding:11px 14px;
+  border:1px solid var(--border);border-radius:6px;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);
+  background:var(--parchment);outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s,background 0.2s;
+  appearance:none;-webkit-appearance:none;
+}
+input[type=text]:focus,input[type=number]:focus,
+select:focus,textarea:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px var(--gold-faint);
+  background:white;
+}
+input::placeholder,textarea::placeholder{color:#b8a88a}
+textarea{resize:vertical;min-height:90px;line-height:1.6}
+
+.rupee-wrap{position:relative}
+.rupee-wrap .rupee-sign{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-family:'DM Mono',monospace;color:var(--muted);font-size:14px;
+  pointer-events:none;
+}
+.rupee-wrap input{padding-left:28px}
+
+.select-wrap{position:relative}
+.select-wrap::after{
+  content:'';position:absolute;right:14px;top:50%;
+  transform:translateY(-50%);pointer-events:none;
+  width:0;height:0;
+  border-left:4px solid transparent;border-right:4px solid transparent;
+  border-top:5px solid var(--muted);
+}
+
+.col-1{display:grid;gap:20px}
+.col-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.col-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+
+.form-row{margin-bottom:20px}
+.form-actions{display:flex;gap:12px;padding-top:8px}
+
+.btn-navy{
+  background:var(--navy);color:white;border:none;
+  padding:11px 24px;border-radius:6px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  transition:background 0.15s;
+}
+.btn-navy:hover{background:var(--navy2)}
+.btn-navy:disabled{background:var(--border2);color:var(--muted);cursor:not-allowed}
+.btn-ghost{
+  background:transparent;color:var(--muted);
+  border:1px solid var(--border2);padding:11px 24px;
+  border-radius:6px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  transition:all 0.15s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── LOADING ── */
+.loading{
+  display:none;align-items:center;gap:10px;
+  font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);
+  margin-top:16px;
+}
+.loading.on{display:flex}
+.spinner{
+  width:18px;height:18px;border-radius:50%;
+  border:2px solid var(--border);border-top-color:var(--gold);
+  animation:spin 0.75s linear infinite;flex-shrink:0;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── RESULT WRAPPER ── */
+.result-wrap{display:none}
+.result-wrap.on{display:block;animation:rise 0.35s ease both}
+@keyframes rise{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── HERO CARD ── */
+.hero-card{
+  background:var(--result-dark);border-radius:10px;
+  padding:36px 40px;margin-bottom:20px;position:relative;overflow:hidden;
+}
+.hero-bg-icon{
+  position:absolute;right:36px;top:50%;transform:translateY(-50%);
+  font-size:120px;opacity:0.04;color:white;line-height:1;
+  pointer-events:none;user-select:none;
+}
+.hero-eyebrow{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:rgba(255,255,255,0.5);text-transform:uppercase;
+  letter-spacing:0.12em;margin-bottom:14px;
+}
+.hero-amount{
+  font-family:'Playfair Display',serif;font-size:54px;
+  color:white;line-height:1;margin-bottom:8px;display:flex;
+  align-items:flex-start;gap:4px;
+}
+.hero-rs{font-size:20px;opacity:0.6;padding-top:8px}
+.hero-mo{
+  font-family:'DM Sans',sans-serif;font-size:16px;
+  opacity:0.4;align-self:flex-end;padding-bottom:6px;
+}
+.hero-range{
+  font-family:'DM Sans',sans-serif;font-size:13px;
+  color:rgba(255,255,255,0.4);margin-bottom:28px;
+}
+.hero-stats{
+  display:flex;border-top:1px solid rgba(255,255,255,0.08);
+}
+.hero-stat{
+  flex:1;padding:14px 18px;
+  border-right:1px solid rgba(255,255,255,0.08);
+}
+.hero-stat:last-child{border-right:none}
+.hero-stat-label{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:rgba(255,255,255,0.35);text-transform:uppercase;
+  letter-spacing:0.08em;display:block;margin-bottom:4px;
+}
+.hero-stat-val{
+  font-family:'DM Mono',monospace;font-size:15px;
+  color:white;font-weight:500;
+}
+
+/* ── RESULT PANEL ── */
+.result-panel{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:10px;margin-bottom:20px;overflow:hidden;
+}
+.result-panel-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;border-bottom:1px solid var(--border);
+  background:var(--parchment);
+}
+.result-panel-title{
+  font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);
+}
+.result-panel-body{padding:24px 28px}
+
+/* ── COPY BUTTON ── */
+.copy-btn{
+  font-family:'DM Mono',monospace;font-size:11px;
+  background:var(--parchment2);border:1px solid var(--border);
+  border-radius:4px;color:var(--muted);cursor:pointer;
+  padding:5px 10px;transition:all 0.15s;
+}
+.copy-btn:hover{border-color:var(--gold);color:var(--gold)}
+.copy-btn.copied{
+  background:var(--green-faint);border-color:var(--green);
+  color:var(--green);
+}
+
+/* ── FACTOR BADGES ── */
+.badge{
+  font-family:'DM Mono',monospace;font-size:10px;
+  border-radius:3px;padding:2px 7px;flex-shrink:0;
+  font-weight:500;
+}
+.badge-up{background:var(--green-faint);color:var(--green)}
+.badge-down{background:var(--red-faint);color:var(--red)}
+.badge-neutral{background:var(--navy-faint);color:var(--ink2)}
+
+.factors-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.factor-row{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:11px 14px;background:var(--parchment);
+  border:1px solid var(--border);border-radius:6px;
+}
+.factor-text{flex:1}
+.factor-name{
+  font-family:'DM Sans',sans-serif;font-size:12px;
+  font-weight:500;color:var(--ink2);margin-bottom:2px;
+}
+.factor-note{
+  font-family:'DM Sans',sans-serif;font-size:11px;
+  color:var(--muted);line-height:1.4;
+}
+
+/* ── PRECEDENTS TABLE ── */
+.prec-table{width:100%;border-collapse:collapse}
+.prec-table th{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;
+  background:var(--parchment);padding:10px 16px;
+  border-bottom:1px solid var(--border);text-align:left;
+}
+.prec-table td{
+  font-family:'DM Sans',sans-serif;font-size:13px;
+  color:var(--ink2);padding:12px 16px;border-bottom:1px solid var(--border);
+}
+.prec-table tr:last-child td{border-bottom:none}
+.prec-table tr:hover td{background:var(--gold-faint)}
+.award-pill{
+  background:var(--green-faint);color:var(--green);
+  font-family:'DM Mono',monospace;font-size:12px;
+  border-radius:3px;padding:3px 8px;white-space:nowrap;
+}
+
+/* ── PROSE OUTPUT ── */
+.prose-out{
+  white-space:pre-wrap;font-family:'DM Sans',sans-serif;
+  font-size:14px;color:var(--ink2);line-height:1.9;
+  max-height:480px;overflow-y:auto;
+}
+.prose-out::-webkit-scrollbar{width:4px}
+.prose-out::-webkit-scrollbar-track{background:var(--parchment2)}
+.prose-out::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* ── DISCLAIMER ── */
+.disclaimer{
+  font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);
+  background:var(--parchment2);border:1px solid var(--border);
+  border-radius:6px;padding:12px 18px;line-height:1.6;
+  margin-top:20px;
+}
+
+/* ── STATIC NOTE PANEL ── */
+.static-note{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:10px;margin-bottom:20px;overflow:hidden;
+}
+.static-note-header{
+  padding:18px 28px;border-bottom:1px solid var(--border);
+  background:var(--parchment);
+}
+.static-note-title{
+  font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);
+}
+.static-note-body{
+  padding:24px 28px;font-family:'DM Sans',sans-serif;
+  font-size:14px;color:var(--ink2);line-height:1.8;
+}
+.static-note-body p{margin-bottom:12px}
+.static-note-body p:last-child{margin-bottom:0}
+.static-note-body strong{color:var(--ink);font-weight:600}
+
+/* ── PLACEHOLDER PANEL ── */
+.placeholder-panel{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:10px;padding:60px 40px;text-align:center;
+  margin-bottom:28px;color:var(--muted);
+}
+.placeholder-panel .ph-icon{font-size:36px;margin-bottom:16px;opacity:0.5}
+.placeholder-panel p{font-size:14px;line-height:1.6;max-width:400px;margin:0 auto}
+
+/* Responsive tweaks */
+@media(max-width:900px){
+  #sidebar{width:220px}
+  #main{margin-left:220px}
+  .panel-header,.panel-content{padding-left:32px;padding-right:32px}
+  .panel-rule{margin-left:32px;margin-right:32px}
+  .col-3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  #sidebar{transform:translateX(-100%)}
+  #main{margin-left:0}
+  .col-2,.col-3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<nav id="sidebar">
+  <div class="brand-block">
+    <div class="brand-name">FinSight Legal</div>
+    <div class="brand-sub">BNSS s.144 · Maintenance</div>
+  </div>
+
+  <div class="nav-section">
+    <span class="nav-label">Tools</span>
+    <div class="nav-item active" onclick="go('calc',this)">
+      <span class="nav-icon">⚖️</span>Maintenance Calculator
+    </div>
+    <div class="nav-item" onclick="go('doc',this)">
+      <span class="nav-icon">📄</span>Document Analyser
+    </div>
+    <div class="nav-item" onclick="go('aff',this)">
+      <span class="nav-icon">📋</span>Affidavit Drafter
+    </div>
+    <div class="nav-item" onclick="go('sim',this)">
+      <span class="nav-icon">🔀</span>Scenario Simulator
+    </div>
+    <div class="nav-item" onclick="go('brief',this)">
+      <span class="nav-icon">📑</span>Settlement Brief
+    </div>
+  </div>
+
+  <div class="sidebar-spacer"></div>
+
+  <div class="corpus-badge">
+    <span class="corpus-badge-num" id="sb-total">—</span>
+    <span class="corpus-badge-label">Cases in Corpus</span>
+    <div class="corpus-badge-avg">
+      <span class="corpus-badge-avg-num" id="sb-avg">—</span>
+      <span class="corpus-badge-avg-label">Avg % of Payor Income</span>
+    </div>
+  </div>
+
+  <div class="api-key-block">
+    <span class="api-key-label">Anthropic API Key</span>
+    <input type="password" id="apiKey" placeholder="sk-ant-…" oninput="checkKey()"/>
+    <div class="key-status" id="keyStatus">
+      <span class="key-dot"></span>
+      <span id="keyText">No key entered</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main id="main">
+
+<!-- ══ PANEL 1: CALCULATOR ══ -->
+<div class="panel on" id="panel-calc">
+  <div class="panel-header">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Corpus-backed analysis</span>
+    </div>
+    <h1 class="panel-title">Maintenance Calculator</h1>
+    <p class="panel-desc">Enter the case profile. Claude analyses your BNSS Section 144 judgment corpus and returns a precedent-backed maintenance figure with full factor-by-factor reasoning.</p>
+  </div>
+  <div class="panel-rule"></div>
+  <div class="panel-content">
+
+    <!-- Stats strip -->
+    <div class="stats-strip">
+      <div class="stats-cell">
+        <span class="stats-num" id="st-total">—</span>
+        <span class="stats-label">Total Cases</span>
+      </div>
+      <div class="stats-cell">
+        <span class="stats-num" id="st-avg">—</span>
+        <span class="stats-label">Avg % of Payor Income</span>
+      </div>
+      <div class="stats-cell">
+        <span class="stats-num" id="st-range">—</span>
+        <span class="stats-label">Award Range (₹/mo)</span>
+      </div>
+      <div class="stats-cell">
+        <span class="stats-num" id="st-years">—</span>
+        <span class="stats-label">Years Covered</span>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-card">
+      <h2 class="card-title">Case Profile</h2>
+      <p class="card-desc">All fields help Claude calibrate the estimate. Mark optional fields as unknown if not available.</p>
+
+      <div class="form-row col-2">
+        <div class="field-wrap">
+          <label class="field-label">Applicant Name</label>
+          <input type="text" id="f-appName" placeholder="e.g. Priya Sharma"/>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Respondent Name</label>
+          <input type="text" id="f-respName" placeholder="e.g. Rajiv Sharma"/>
+        </div>
+      </div>
+
+      <div class="form-row col-3">
+        <div class="field-wrap">
+          <label class="field-label">Respondent Monthly Income ₹</label>
+          <div class="rupee-wrap">
+            <span class="rupee-sign">₹</span>
+            <input type="number" id="f-respInc" placeholder="declared income" min="0"/>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Applicant Monthly Income ₹</label>
+          <div class="rupee-wrap">
+            <span class="rupee-sign">₹</span>
+            <input type="number" id="f-appInc" placeholder="0 if unemployed" min="0"/>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Marriage Duration (years)</label>
+          <input type="number" id="f-marriageYrs" placeholder="years" min="0"/>
+        </div>
+      </div>
+
+      <div class="form-row col-3">
+        <div class="field-wrap">
+          <label class="field-label">Applicant Type</label>
+          <div class="select-wrap">
+            <select id="f-appType">
+              <option value="Wife">Wife</option>
+              <option value="Child">Child</option>
+              <option value="Aged Parent">Aged Parent</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Minor Children</label>
+          <input type="number" id="f-children" placeholder="0" min="0"/>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Custody</label>
+          <div class="select-wrap">
+            <select id="f-custody">
+              <option value="With Applicant">With Applicant</option>
+              <option value="With Respondent">With Respondent</option>
+              <option value="Shared">Shared</option>
+              <option value="NA">NA</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row col-3">
+        <div class="field-wrap">
+          <label class="field-label">Separation Duration</label>
+          <div class="select-wrap">
+            <select id="f-separation">
+              <option value="Not separated">Not separated</option>
+              <option value="Under 1 year">Under 1 year</option>
+              <option value="1–3 years">1–3 years</option>
+              <option value="3–5 years">3–5 years</option>
+              <option value="Over 5 years">Over 5 years</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Standard of Living</label>
+          <div class="select-wrap">
+            <select id="f-sol">
+              <option value="Lower Middle">Lower Middle</option>
+              <option value="Middle">Middle</option>
+              <option value="Upper Middle">Upper Middle</option>
+              <option value="Affluent">Affluent</option>
+              <option value="HNW">HNW</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Prior Maintenance Order</label>
+          <div class="select-wrap">
+            <select id="f-priorOrder">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row col-2">
+        <div class="field-wrap">
+          <label class="field-label">Career Sacrifice by Applicant</label>
+          <div class="select-wrap">
+            <select id="f-careerSac">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Income Concealment Evidence</label>
+          <div class="select-wrap">
+            <select id="f-incConc">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row col-1">
+        <div class="field-wrap">
+          <label class="field-label">Health / Age Issues (optional)</label>
+          <textarea id="f-health" placeholder="Any health conditions, disability, or age factors for either party…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-row col-1" style="margin-bottom:0">
+        <div class="field-wrap">
+          <label class="field-label">Additional Facts (optional)</label>
+          <textarea id="f-addFacts" placeholder="Prior orders, assets, liabilities, any other relevant facts for Section 144 BNSS…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-navy" onclick="runCalc()">Calculate Maintenance</button>
+        <button class="btn-ghost" onclick="resetPanel(['f-appName','f-respName','f-respInc','f-appInc','f-marriageYrs','f-children','f-health','f-addFacts'])">Clear form</button>
+      </div>
+    </div>
+
+    <div class="loading" id="calc-load">
+      <div class="spinner"></div>
+      <span>Claude is analysing the corpus and computing your estimate…</span>
+    </div>
+
+    <!-- Results -->
+    <div class="result-wrap" id="calc-res">
+      <!-- Hero card -->
+      <div class="hero-card" id="hero-card">
+        <div class="hero-bg-icon">⚖</div>
+        <div class="hero-eyebrow">Recommended Interim Maintenance</div>
+        <div class="hero-amount">
+          <span class="hero-rs">₹</span>
+          <span id="r-mid">—</span>
+          <span class="hero-mo">/month</span>
+        </div>
+        <div class="hero-range" id="r-range">Range: — to —</div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-label">Permanent Monthly</span>
+            <span class="hero-stat-val" id="r-perm">—</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">Formula</span>
+            <span class="hero-stat-val" id="r-formula" style="font-size:12px;line-height:1.4">—</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">% of Respondent Income</span>
+            <span class="hero-stat-val" id="r-pct">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Factor Analysis -->
+      <div class="result-panel">
+        <div class="result-panel-header">
+          <span class="result-panel-title">Factor Analysis</span>
+          <button class="copy-btn" onclick="copyEl('factors-grid-out',this)">Copy</button>
+        </div>
+        <div class="result-panel-body">
+          <div class="factors-grid" id="factors-grid-out"></div>
+        </div>
+      </div>
+
+      <!-- Comparable Cases -->
+      <div class="result-panel">
+        <div class="result-panel-header">
+          <span class="result-panel-title">Comparable Cases from Corpus</span>
+          <button class="copy-btn" onclick="copyEl('prec-table-wrap',this)">Copy</button>
+        </div>
+        <div class="result-panel-body" style="padding:0">
+          <div id="prec-table-wrap">
+            <table class="prec-table">
+              <thead>
+                <tr>
+                  <th>Case</th><th>Year</th><th>Income Ratio</th>
+                  <th>Marriage</th><th>Award</th><th>Why Comparable</th>
+                </tr>
+              </thead>
+              <tbody id="prec-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reasoning -->
+      <div class="result-panel">
+        <div class="result-panel-header">
+          <span class="result-panel-title">Reasoning</span>
+          <button class="copy-btn" onclick="copyEl('r-reasoning',this)">Copy</button>
+        </div>
+        <div class="result-panel-body">
+          <div class="prose-out" id="r-reasoning"></div>
+        </div>
+      </div>
+
+      <!-- Section 144 Note -->
+      <div class="static-note">
+        <div class="static-note-header">
+          <div class="static-note-title">Section 144 BNSS — Legal Basis</div>
+        </div>
+        <div class="static-note-body">
+          <p><strong>Section 144 of the Bharatiya Nagarik Suraksha Sanhita 2023</strong> is the successor to Section 125 of the Code of Criminal Procedure 1973. It entitles wives, minor children, and parents to maintenance from a person with sufficient means who neglects or refuses to maintain them.</p>
+          <p>The Magistrate determines quantum based on: the <strong>respondent's means and capacity to pay</strong>, the <strong>applicant's needs and circumstances</strong>, the <strong>standard of living enjoyed during the marriage</strong>, whether the applicant has independent income, number and custody of children, and evidence of any concealment of income.</p>
+          <p>The Supreme Court in <strong>Rajnesh v. Neha (2020)</strong> laid down comprehensive guidelines on overlapping orders, disclosure of assets, and quantum determination. Interim maintenance may be awarded from the date of application. This tool is <strong>decision-support only</strong> — all figures are indicative and the advocate remains responsible for advice given.</p>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        ⚖ <strong>Disclaimer:</strong> This analysis is AI-generated decision-support for qualified advocates. Figures are indicative and based on reported precedents. This is not legal advice. The advocate is solely responsible for all advice given to clients. Always verify precedents independently before relying on them in proceedings.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANEL 2: DOCUMENT ANALYSER ══ -->
+<div class="panel" id="panel-doc">
+  <div class="panel-header">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Financial forensics</span>
+    </div>
+    <h1 class="panel-title">Document Analyser</h1>
+    <p class="panel-desc">Paste salary slips, bank statements, ITR figures, or expense records. Claude extracts declared vs actual income, flags inconsistencies, and classifies standard of living — ready to quote in Section 144 BNSS proceedings.</p>
+  </div>
+  <div class="panel-rule"></div>
+  <div class="panel-content">
+    <div class="form-card">
+      <h2 class="card-title">Document Input</h2>
+      <p class="card-desc">Paste key figures, totals, and transactions. Claude works from text — OCR or type the numbers from physical documents.</p>
+
+      <div class="form-row col-2">
+        <div class="field-wrap">
+          <label class="field-label">Party Name</label>
+          <input type="text" id="d-name" placeholder="Name of the party whose documents are being analysed"/>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Document Type</label>
+          <div class="select-wrap">
+            <select id="d-type">
+              <option value="Salary Slip">Salary Slip</option>
+              <option value="Bank Statement">Bank Statement</option>
+              <option value="ITR or Form 16">ITR or Form 16</option>
+              <option value="Multiple documents">Multiple documents</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row col-1" style="margin-bottom:0">
+        <div class="field-wrap">
+          <label class="field-label">Document Content or Key Figures</label>
+          <textarea id="d-content" style="min-height:200px" placeholder="Example:&#10;SALARY SLIP — May 2024&#10;Basic: ₹45,000 | HRA: ₹18,000 | Special Allowance: ₹12,000&#10;Gross: ₹75,000 | PF deduction: ₹5,400 | Net: ₹69,600&#10;&#10;BANK STATEMENT HIGHLIGHTS (Apr–Jun 2024)&#10;Monthly credits avg: ₹1,10,000&#10;Club membership debit: ₹8,500/mo&#10;Amazon/Flipkart: ₹22,000/mo&#10;Restaurant debits: ₹14,000/mo&#10;International travel: ₹85,000 (one-time)&#10;&#10;Declared income for maintenance proceedings: ₹75,000/mo"></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-navy" onclick="runDoc()">Analyse Document</button>
+        <button class="btn-ghost" onclick="resetPanel(['d-name','d-content'])">Clear</button>
+      </div>
+    </div>
+
+    <div class="loading" id="doc-load">
+      <div class="spinner"></div>
+      <span>Analysing document and extracting income signals…</span>
+    </div>
+
+    <div class="result-wrap" id="doc-res">
+      <div class="result-panel">
+        <div class="result-panel-header">
+          <span class="result-panel-title">Financial Forensics Report</span>
+          <button class="copy-btn" onclick="copyEl('doc-out',this)">Copy</button>
+        </div>
+        <div class="result-panel-body">
+          <div class="prose-out" id="doc-out"></div>
+        </div>
+      </div>
+      <div class="disclaimer">⚖ This analysis is AI-generated. All figures should be independently verified before use in court proceedings.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANEL 3: AFFIDAVIT DRAFTER ══ -->
+<div class="panel" id="panel-aff">
+  <div class="panel-header">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Rajnesh v. Neha (2020) format</span>
+    </div>
+    <h1 class="panel-title">Affidavit Drafter</h1>
+    <p class="panel-desc">Enter client financial details. Claude drafts a complete financial disclosure affidavit in the SC-mandated Rajnesh format — all 7 sections with proper legal formatting, ready for advocate review before filing.</p>
+  </div>
+  <div class="panel-rule"></div>
+  <div class="panel-content">
+    <div class="form-card">
+      <h2 class="card-title">Client Financial Details</h2>
+      <p class="card-desc">All information provided will be formatted into the SC-mandated affidavit structure. Use [unknown] where information is not available.</p>
+
+      <div class="form-row col-2">
+        <div class="field-wrap">
+          <label class="field-label">Full Name</label>
+          <input type="text" id="a-name" placeholder="Deponent's full name"/>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Case Number</label>
+          <input type="text" id="a-case" placeholder="e.g. Criminal Misc. No. 123/2024"/>
+        </div>
+      </div>
+
+      <div class="form-row col-1">
+        <div class="field-wrap">
+          <label class="field-label">Income from All Sources (monthly)</label>
+          <textarea id="a-income" placeholder="Salary: ₹X/mo&#10;Business income: ₹Y/mo&#10;Rental income: ₹Z/mo&#10;Other sources…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-row col-1">
+        <div class="field-wrap">
+          <label class="field-label">Immovable Property</label>
+          <textarea id="a-immov" placeholder="Residential flat, Plot, Agricultural land, etc. with approximate values…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-row col-1">
+        <div class="field-wrap">
+          <label class="field-label">Movable Assets (vehicles, jewellery, investments, accounts)</label>
+          <textarea id="a-movable" placeholder="Car: Maruti Swift (2020) ~₹7L&#10;Gold jewellery: ~200g (~₹14L)&#10;FD/MF: ₹X&#10;Bank accounts: ₹Y balance…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-row col-1">
+        <div class="field-wrap">
+          <label class="field-label">Liabilities (loans, EMIs, credit card)</label>
+          <textarea id="a-liab" placeholder="Home loan EMI: ₹X/mo (balance ₹Y)&#10;Car loan: ₹X/mo&#10;Credit card outstanding: ₹X…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-row col-1">
+        <div class="field-wrap">
+          <label class="field-label">Monthly Expenses</label>
+          <textarea id="a-exp" placeholder="Rent: ₹X | Groceries: ₹X | School fees: ₹X | EMIs: ₹X | Medical: ₹X | Other: ₹X…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-row col-1" style="margin-bottom:0">
+        <div class="field-wrap">
+          <label class="field-label">Dependants</label>
+          <textarea id="a-dep" placeholder="Spouse / Children (names, ages) / Aged parents…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-navy" onclick="runAff()">Draft Affidavit</button>
+        <button class="btn-ghost" onclick="resetPanel(['a-name','a-case','a-income','a-immov','a-movable','a-liab','a-exp','a-dep'])">Clear</button>
+      </div>
+    </div>
+
+    <div class="loading" id="aff-load">
+      <div class="spinner"></div>
+      <span>Drafting affidavit in Rajnesh v. Neha (2020) format…</span>
+    </div>
+
+    <div class="result-wrap" id="aff-res">
+      <div class="result-panel">
+        <div class="result-panel-header">
+          <span class="result-panel-title">Financial Disclosure Affidavit (Draft)</span>
+          <button class="copy-btn" onclick="copyEl('aff-out',this)">Copy</button>
+        </div>
+        <div class="result-panel-body">
+          <div class="prose-out" id="aff-out" style="max-height:640px"></div>
+        </div>
+      </div>
+      <div class="disclaimer">⚖ This is a draft affidavit for advocate review. Verify all figures and obtain deponent's signature before filing. This is not a substitute for professional legal judgment.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANEL 4: SCENARIO SIMULATOR ══ -->
+<div class="panel" id="panel-sim">
+  <div class="panel-header">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">What-if analysis</span>
+    </div>
+    <h1 class="panel-title">Scenario Simulator</h1>
+    <p class="panel-desc">Enter the base case and a what-if variable. Claude recomputes the Section 144 BNSS maintenance range and shows precisely which factor shifted and by how much — with evidence requirements to establish the scenario in court.</p>
+  </div>
+  <div class="panel-rule"></div>
+  <div class="panel-content">
+    <div class="form-card">
+      <h2 class="card-title">Scenario Input</h2>
+      <p class="card-desc">Paste the Calculator output or describe the base case, then specify what changes in the what-if scenario.</p>
+
+      <div class="form-row col-1">
+        <div class="field-wrap">
+          <label class="field-label">Base Case and Current Range</label>
+          <textarea id="s-base" style="min-height:120px" placeholder="Paste Calculator output or describe the base case, including current midpoint figure.&#10;Example: Husband income ₹80,000/mo, wife unemployed, 2 minor children (custody wife), 8-year marriage, upper-middle standard of living. Current interim midpoint: ₹22,000/mo (range ₹18,000–₹28,000)."></textarea>
+        </div>
+      </div>
+
+      <div class="form-row col-1" style="margin-bottom:0">
+        <div class="field-wrap">
+          <label class="field-label">Scenario to Test</label>
+          <textarea id="s-scenario" style="min-height:100px" placeholder="Examples:&#10;• Wife gets employment at ₹25,000/mo&#10;• Husband's income proven ₹1,40,000/mo (ITR evidence)&#10;• Custody shifts to respondent for one child&#10;• Prior maintenance order of ₹8,000/mo exists under old proceedings"></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-navy" onclick="runSim()">Simulate Scenario</button>
+        <button class="btn-ghost" onclick="resetPanel(['s-base','s-scenario'])">Clear</button>
+      </div>
+    </div>
+
+    <div class="loading" id="sim-load">
+      <div class="spinner"></div>
+      <span>Running scenario analysis against Section 144 BNSS factors…</span>
+    </div>
+
+    <div class="result-wrap" id="sim-res">
+      <div class="result-panel">
+        <div class="result-panel-header">
+          <span class="result-panel-title">Scenario Analysis</span>
+          <button class="copy-btn" onclick="copyEl('sim-out',this)">Copy</button>
+        </div>
+        <div class="result-panel-body">
+          <div class="prose-out" id="sim-out" style="max-height:600px"></div>
+        </div>
+      </div>
+      <div class="disclaimer">⚖ Scenario analysis is indicative. Actual outcomes depend on evidence, judicial discretion, and the specific facts established before the Magistrate.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANEL 5: SETTLEMENT BRIEF ══ -->
+<div class="panel" id="panel-brief">
+  <div class="panel-header">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Mediation ready</span>
+    </div>
+    <h1 class="panel-title">Settlement Brief</h1>
+    <p class="panel-desc">Combine outputs from the Calculator and Document Analyser. Claude produces a neutral 2-page brief suitable for mediation, Lok Adalat, or consent order proceedings under Section 144 BNSS.</p>
+  </div>
+  <div class="panel-rule"></div>
+  <div class="panel-content">
+    <div class="form-card">
+      <h2 class="card-title">Brief Details</h2>
+      <p class="card-desc">Paste outputs from previous tools. The brief will be formatted for mediation use.</p>
+
+      <div class="form-row col-2">
+        <div class="field-wrap">
+          <label class="field-label">Applicant Name</label>
+          <input type="text" id="b-app" placeholder="Applicant's full name"/>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Respondent Name</label>
+          <input type="text" id="b-resp" placeholder="Respondent's full name"/>
+        </div>
+      </div>
+
+      <div class="form-row col-1">
+        <div class="field-wrap">
+          <label class="field-label">Financial Analysis Output</label>
+          <textarea id="b-finout" style="min-height:130px" placeholder="Paste the Document Analyser output here — declared income, estimated actual income, inconsistency flags, standard of living…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-row col-1">
+        <div class="field-wrap">
+          <label class="field-label">Maintenance Range and Factors Output</label>
+          <textarea id="b-calcout" style="min-height:130px" placeholder="Paste the Maintenance Calculator output here — interim range, permanent range, formula, key factors, comparable cases…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-row col-1" style="margin-bottom:0">
+        <div class="field-wrap">
+          <label class="field-label">Additional Context (optional)</label>
+          <textarea id="b-extra" placeholder="Any additional facts relevant to mediation — pending proceedings, property disputes, children's schooling, agreed terms, etc."></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-navy" onclick="runBrief()">Generate Settlement Brief</button>
+        <button class="btn-ghost" onclick="resetPanel(['b-app','b-resp','b-finout','b-calcout','b-extra'])">Clear</button>
+      </div>
+    </div>
+
+    <div class="loading" id="brief-load">
+      <div class="spinner"></div>
+      <span>Drafting neutral settlement brief for mediation…</span>
+    </div>
+
+    <div class="result-wrap" id="brief-res">
+      <div class="result-panel">
+        <div class="result-panel-header">
+          <span class="result-panel-title">Settlement Brief — Confidential</span>
+          <button class="copy-btn" onclick="copyEl('brief-out',this)">Copy</button>
+        </div>
+        <div class="result-panel-body">
+          <div class="prose-out" id="brief-out" style="max-height:700px"></div>
+        </div>
+      </div>
+      <div class="disclaimer">⚖ CONFIDENTIAL — For mediation use only. This brief is AI-generated decision-support prepared for qualified advocates. It is not legal advice and does not constitute a consent order or legal document.</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════
+// CORPUS DATA — inject your cases here
+// ═══════════════════════════════════════
+const CORPUS = CASES_JSON_PLACEHOLDER;
+
+// ═══════════════════════════════════════
+// BOOT — compute corpus stats
+// ═══════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  const cases = (CORPUS && CORPUS.cases) ? CORPUS.cases : [];
+
+  const totalCases = cases.length;
+
+  const pcts = cases
+    .map(c => c.maintenance_pct_of_respondent_income)
+    .filter(v => v != null && !isNaN(v));
+  const avgPct = pcts.length
+    ? (pcts.reduce((a,b) => a+b, 0) / pcts.length).toFixed(1)
+    : null;
+
+  const awards = cases
+    .map(c => c.interim_maintenance_monthly)
+    .filter(v => v != null && !isNaN(v));
+  const awardMin = awards.length ? Math.min(...awards) : null;
+  const awardMax = awards.length ? Math.max(...awards) : null;
+
+  const years = cases
+    .map(c => c.year)
+    .filter(v => v != null && !isNaN(v));
+  const yearMin = years.length ? Math.min(...years) : null;
+  const yearMax = years.length ? Math.max(...years) : null;
+
+  // Sidebar
+  setText('sb-total', totalCases || '—');
+  setText('sb-avg', avgPct ? avgPct + '%' : '—');
+
+  // Stats strip
+  setText('st-total', totalCases || '—');
+  setText('st-avg', avgPct ? avgPct + '%' : '—');
+  setText('st-range', (awardMin != null && awardMax != null)
+    ? '₹' + fmt(awardMin) + '–₹' + fmt(awardMax) : '—');
+  setText('st-years', (yearMin != null && yearMax != null)
+    ? yearMin + '–' + yearMax : '—');
+});
+
+// ═══════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════
+function setText(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
+function fmt(n) {
+  return Number(n).toLocaleString('en-IN');
+}
+
+function go(name, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const panel = document.getElementById('panel-' + name);
+  if (panel) panel.classList.add('on');
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function checkKey() {
+  const key = document.getElementById('apiKey').value.trim();
+  const status = document.getElementById('keyStatus');
+  const text = document.getElementById('keyText');
+  if (key.startsWith('sk-ant')) {
+    status.classList.add('active');
+    text.textContent = 'Key active';
+  } else {
+    status.classList.remove('active');
+    text.textContent = key.length > 0 ? 'Invalid key format' : 'No key entered';
+  }
+}
+
+function getKey() {
+  const key = document.getElementById('apiKey').value.trim();
+  if (!key.startsWith('sk-ant')) throw new Error('Please enter a valid Anthropic API key (starts with sk-ant).');
+  return key;
+}
+
+async function claude(prompt, tokens = 1800) {
+  const key = getKey();
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': key,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true',
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-6',
+      max_tokens: tokens,
+      messages: [{ role: 'user', content: prompt }],
+    }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error?.message || `API error ${res.status}`);
+  }
+  const data = await res.json();
+  return data.content[0].text;
+}
+
+function corpusText() {
+  const cases = (CORPUS && CORPUS.cases) ? CORPUS.cases : [];
+  if (!cases.length) return 'No corpus cases loaded.';
+  return cases.map((c, i) =>
+    `[${i+1}] ${c.name || 'Unknown'} (${c.year || '?'}) | Court: ${c.court || '?'} | ` +
+    `Respondent income: ₹${c.respondent_monthly_income || '?'} | ` +
+    `Applicant income: ₹${c.applicant_monthly_income || '?'} | ` +
+    `Marriage: ${c.marriage_duration_yrs || '?'} yrs | ` +
+    `Applicant: ${c.applicant_type || '?'} | Children: ${c.children || '?'} | ` +
+    `Custody: ${c.custody || '?'} | ` +
+    `SOL: ${c.standard_of_living || '?'} | ` +
+    `Career sacrifice: ${c.career_sacrifice || '?'} | ` +
+    `Income concealment: ${c.income_concealment || '?'} | ` +
+    `Interim award: ₹${c.interim_maintenance_monthly || '?'}/mo | ` +
+    `Perm award: ₹${c.permanent_maintenance_monthly || '?'}/mo | ` +
+    `Maintenance %: ${c.maintenance_pct_of_respondent_income || '?'}% | ` +
+    `Key ratio: ${c.income_ratio || '?'}`
+  ).join('\n');
+}
+
+function load(id, on) {
+  const el = document.getElementById(id + '-load');
+  if (el) on ? el.classList.add('on') : el.classList.remove('on');
+}
+
+function showRes(id) {
+  const el = document.getElementById(id + '-res');
+  if (el) el.classList.add('on');
+}
+
+function hideRes(id) {
+  const el = document.getElementById(id + '-res');
+  if (el) el.classList.remove('on');
+}
+
+function resetPanel(ids) {
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+function copyEl(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const text = el.innerText || el.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied');
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.textContent = 'Copy';
+    }, 2200);
+  });
+}
+
+// ═══════════════════════════════════════
+// SECTION 144 BNSS CONTEXT
+// ═══════════════════════════════════════
+const BNSS_CONTEXT = `You are FinSight Legal — AI decision-support for Indian family law advocates practising before Family Courts and Magistrates under Section 144 BNSS (Bharatiya Nagarik Suraksha Sanhita 2023), the successor to Section 125 CrPC.
+
+Section 144 BNSS entitles wives, minor children, and parents to maintenance from a person with sufficient means who neglects or refuses to maintain them. The Magistrate determines quantum based on: the respondent's means and capacity, the applicant's needs and circumstances, standard of living enjoyed during the marriage, whether the applicant has independent income, number and custody of children, and any concealment of income.
+
+You have access to a corpus of real Indian court judgments on Section 144 BNSS / Section 125 CrPC maintenance cases. Use only cases from this corpus when citing precedents. Base percentage calculations on the actual corpus average. This is a decision-support tool for qualified advocates. Be precise, cite specific corpus cases by name, and give numerically grounded estimates.`;
+
+// ═══════════════════════════════════════
+// PANEL 1 — MAINTENANCE CALCULATOR
+// ═══════════════════════════════════════
+async function runCalc() {
+  try {
+    const key = getKey();
+  } catch(e) {
+    alert(e.message);
+    return;
+  }
+
+  const respInc = parseFloat(document.getElementById('f-respInc').value) || 0;
+  const appInc  = parseFloat(document.getElementById('f-appInc').value)  || 0;
+
+  const profile = {
+    applicant:       document.getElementById('f-appName').value || 'Applicant',
+    respondent:      document.getElementById('f-respName').value || 'Respondent',
+    respIncome:      respInc,
+    appIncome:       appInc,
+    marriageYrs:     document.getElementById('f-marriageYrs').value || 'unknown',
+    appType:         document.getElementById('f-appType').value,
+    children:        document.getElementById('f-children').value || '0',
+    custody:         document.getElementById('f-custody').value,
+    separation:      document.getElementById('f-separation').value,
+    sol:             document.getElementById('f-sol').value,
+    priorOrder:      document.getElementById('f-priorOrder').value,
+    careerSac:       document.getElementById('f-careerSac').value,
+    incConc:         document.getElementById('f-incConc').value,
+    health:          document.getElementById('f-health').value || 'None mentioned',
+    addFacts:        document.getElementById('f-addFacts').value || 'None',
+  };
+
+  hideRes('calc');
+  load('calc', true);
+
+  const corpus = corpusText();
+
+  const prompt = `${BNSS_CONTEXT}
+
+CORPUS OF CASES:
+${corpus}
+
+CASE PROFILE:
+- Applicant: ${profile.applicant} (${profile.appType})
+- Respondent: ${profile.respondent}
+- Respondent monthly income: ₹${fmt(profile.respIncome)}
+- Applicant monthly income: ₹${fmt(profile.appIncome)}
+- Marriage duration: ${profile.marriageYrs} years
+- Separation: ${profile.separation}
+- Minor children: ${profile.children} (custody: ${profile.custody})
+- Standard of living: ${profile.sol}
+- Career sacrifice by applicant: ${profile.careerSac}
+- Income concealment evidence: ${profile.incConc}
+- Prior maintenance order: ${profile.priorOrder}
+- Health/age issues: ${profile.health}
+- Additional facts: ${profile.addFacts}
+
+Return ONLY valid JSON (no markdown, no preamble, no backticks) in exactly this structure:
+{
+  "interim_floor": <number>,
+  "interim_mid": <number>,
+  "interim_ceiling": <number>,
+  "perm_floor": <number>,
+  "perm_mid": <number>,
+  "perm_ceiling": <number>,
+  "formula": "<description of calculation basis, max 15 words>",
+  "factors": [
+    {"name": "Income disparity", "dir": "UP|DOWN|NEUTRAL", "note": "<reason max 10 words>"},
+    {"name": "Marriage duration", "dir": "UP|DOWN|NEUTRAL", "note": "<reason max 10 words>"},
+    {"name": "Applicant type", "dir": "UP|DOWN|NEUTRAL", "note": "<reason max 10 words>"},
+    {"name": "Minor children", "dir": "UP|DOWN|NEUTRAL", "note": "<reason max 10 words>"},
+    {"name": "Custody arrangement", "dir": "UP|DOWN|NEUTRAL", "note": "<reason max 10 words>"},
+    {"name": "Career sacrifice", "dir": "UP|DOWN|NEUTRAL", "note": "<reason max 10 words>"},
+    {"name": "Standard of living", "dir": "UP|DOWN|NEUTRAL", "note": "<reason max 10 words>"},
+    {"name": "Income concealment", "dir": "UP|DOWN|NEUTRAL", "note": "<reason max 10 words>"}
+  ],
+  "cases": [
+    {"name": "<exact case name from corpus>", "year": <number>, "ratio": "<e.g. 3:1>", "yrs": <marriage years>, "award": "<e.g. ₹18,000/mo>", "why": "<brief similarity reason>"},
+    {"name": "<exact case name from corpus>", "year": <number>, "ratio": "<e.g. 2:1>", "yrs": <marriage years>, "award": "<e.g. ₹12,000/mo>", "why": "<brief similarity reason>"},
+    {"name": "<exact case name from corpus>", "year": <number>, "ratio": "<e.g. 4:1>", "yrs": <marriage years>, "award": "<e.g. ₹25,000/mo>", "why": "<brief similarity reason>"}
+  ],
+  "reasoning": "<3 full paragraphs. Cite specific corpus case names. Paragraph 1: explain midpoint basis and percentage used. Paragraph 2: what pushes toward ceiling vs floor. Paragraph 3: how Section 144 BNSS factors apply to this specific case.>"
+}`;
+
+  try {
+    const raw = await claude(prompt, 2200);
+    // Strip any markdown fences
+    const clean = raw.replace(/```json|```/g, '').trim();
+    const j = JSON.parse(clean);
+    renderCalcResult(j, profile.respIncome);
+    showRes('calc');
+  } catch(e) {
+    alert('Error: ' + e.message);
+  } finally {
+    load('calc', false);
+  }
+}
+
+function renderCalcResult(j, respIncome) {
+  // Hero
+  setText('r-mid', fmt(j.interim_mid));
+  setText('r-range', `Range: ₹${fmt(j.interim_floor)} – ₹${fmt(j.interim_ceiling)}`);
+  setText('r-perm', `₹${fmt(j.perm_floor)}–₹${fmt(j.perm_ceiling)}/mo`);
+  setText('r-formula', j.formula || '—');
+  const pct = respIncome > 0
+    ? ((j.interim_mid / respIncome) * 100).toFixed(1) + '%'
+    : '—';
+  setText('r-pct', pct);
+
+  // Factors
+  const grid = document.getElementById('factors-grid-out');
+  grid.innerHTML = '';
+  (j.factors || []).forEach(f => {
+    const dirClass = f.dir === 'UP' ? 'badge-up'
+      : f.dir === 'DOWN' ? 'badge-down' : 'badge-neutral';
+    grid.innerHTML += `
+      <div class="factor-row">
+        <span class="badge ${dirClass}">${f.dir}</span>
+        <div class="factor-text">
+          <div class="factor-name">${esc(f.name)}</div>
+          <div class="factor-note">${esc(f.note)}</div>
+        </div>
+      </div>`;
+  });
+
+  // Cases
+  const tbody = document.getElementById('prec-tbody');
+  tbody.innerHTML = '';
+  (j.cases || []).forEach(c => {
+    tbody.innerHTML += `
+      <tr>
+        <td style="font-weight:500">${esc(c.name)}</td>
+        <td>${esc(String(c.year))}</td>
+        <td>${esc(c.ratio)}</td>
+        <td>${esc(String(c.yrs))} yrs</td>
+        <td><span class="award-pill">${esc(c.award)}</span></td>
+        <td style="color:var(--muted);font-size:12px">${esc(c.why)}</td>
+      </tr>`;
+  });
+
+  // Reasoning
+  document.getElementById('r-reasoning').textContent = j.reasoning || '';
+}
+
+// ═══════════════════════════════════════
+// PANEL 2 — DOCUMENT ANALYSER
+// ═══════════════════════════════════════
+async function runDoc() {
+  try { getKey(); } catch(e) { alert(e.message); return; }
+
+  const name    = document.getElementById('d-name').value || 'the party';
+  const docType = document.getElementById('d-type').value;
+  const content = document.getElementById('d-content').value;
+
+  if (!content.trim()) { alert('Please paste document content or figures.'); return; }
+
+  hideRes('doc');
+  load('doc', true);
+
+  const prompt = `${BNSS_CONTEXT}
+
+You are analysing financial documents for use in Section 144 BNSS maintenance proceedings.
+
+PARTY NAME: ${name}
+DOCUMENT TYPE: ${docType}
+DOCUMENT CONTENT:
+${content}
+
+Produce a structured 5-step forensic analysis. Be specific and quotable. Use ₹ figures throughout.
+
+STEP 1 — DECLARED INCOME
+List all income sources identified. Monthly totals. Be precise.
+
+STEP 2 — ACTUAL INCOME ESTIMATE
+LOW BAND: ₹X/mo — [reasoning from conservative spending signals]
+HIGH BAND: ₹Y/mo — [reasoning from aggressive spending signals]
+Explain specific evidence for each band.
+
+STEP 3 — INCONSISTENCY FLAGS
+List each inconsistency as a quotable finding:
+"Declared ₹X but [specific evidence] implies ₹Y"
+Minimum 2–4 specific flags if evidence supports them.
+
+STEP 4 — STANDARD OF LIVING CLASSIFICATION
+Classification: [Lower Middle / Middle / Upper Middle / Affluent / HNW]
+Evidence point 1: [specific fact]
+Evidence point 2: [specific fact]
+Evidence point 3: [specific fact]
+
+STEP 5 — SECTION 144 BNSS SUBMISSION SUMMARY
+Two precise sentences, ready to quote in proceedings before the Magistrate.`;
+
+  try {
+    const text = await claude(prompt, 1800);
+    document.getElementById('doc-out').textContent = text;
+    showRes('doc');
+  } catch(e) {
+    alert('Error: ' + e.message);
+  } finally {
+    load('doc', false);
+  }
+}
+
+// ═══════════════════════════════════════
+// PANEL 3 — AFFIDAVIT DRAFTER
+// ═══════════════════════════════════════
+async function runAff() {
+  try { getKey(); } catch(e) { alert(e.message); return; }
+
+  const name    = document.getElementById('a-name').value;
+  const caseNo  = document.getElementById('a-case').value;
+  const income  = document.getElementById('a-income').value;
+  const immov   = document.getElementById('a-immov').value;
+  const movable = document.getElementById('a-movable').value;
+  const liab    = document.getElementById('a-liab').value;
+  const exp     = document.getElementById('a-exp').value;
+  const dep     = document.getElementById('a-dep').value;
+
+  if (!name.trim()) { alert('Please enter the deponent\'s name.'); return; }
+
+  hideRes('aff');
+  load('aff', true);
+
+  const prompt = `${BNSS_CONTEXT}
+
+Draft a complete financial disclosure affidavit in the SC-mandated Rajnesh v. Neha (2020) format for use in proceedings under Section 144 BNSS.
+
+DEPONENT: ${name}
+CASE NUMBER: ${caseNo || '[TO BE FILLED]'}
+
+DATA PROVIDED:
+INCOME: ${income || '[Not provided — insert [PLEASE PROVIDE: income details] flag]'}
+IMMOVABLE PROPERTY: ${immov || '[Not provided]'}
+MOVABLE ASSETS: ${movable || '[Not provided]'}
+LIABILITIES: ${liab || '[Not provided]'}
+MONTHLY EXPENSES: ${exp || '[Not provided]'}
+DEPENDANTS: ${dep || '[Not provided]'}
+
+Format the affidavit with:
+1. Court heading with blanks: IN THE COURT OF _________________ / At _________________ / Case No. ${caseNo || '_______________'}
+2. Opening declaration paragraph
+3. All 7 SC-mandated sections (I through VII): 
+   I. Personal Details
+   II. Income from all sources (monthly)
+   III. Immovable property
+   IV. Movable assets
+   V. Liabilities
+   VI. Monthly expenditure
+   VII. Other relevant information / Dependants
+4. All monetary figures in BOTH numerals AND words e.g. ₹45,000 (Rupees Forty-Five Thousand only)
+5. Insert [PLEASE PROVIDE: X] flags wherever information is missing
+6. Verification clause and signature block
+7. Header: "For use in proceedings under Section 144 BNSS"
+8. Note any internal inconsistencies at the end under "ADVOCATE NOTES"`;
+
+  try {
+    const text = await claude(prompt, 2200);
+    document.getElementById('aff-out').textContent = text;
+    showRes('aff');
+  } catch(e) {
+    alert('Error: ' + e.message);
+  } finally {
+    load('aff', false);
+  }
+}
+
+// ═══════════════════════════════════════
+// PANEL 4 — SCENARIO SIMULATOR
+// ═══════════════════════════════════════
+async function runSim() {
+  try { getKey(); } catch(e) { alert(e.message); return; }
+
+  const base     = document.getElementById('s-base').value;
+  const scenario = document.getElementById('s-scenario').value;
+
+  if (!base.trim() || !scenario.trim()) {
+    alert('Please fill in both the base case and the scenario to test.');
+    return;
+  }
+
+  hideRes('sim');
+  load('sim', true);
+
+  const corpus = corpusText();
+
+  const prompt = `${BNSS_CONTEXT}
+
+CORPUS OF CASES:
+${corpus}
+
+BASE CASE:
+${base}
+
+WHAT-IF SCENARIO TO TEST:
+${scenario}
+
+Analyse how the Section 144 BNSS maintenance range changes under this scenario. Structure your response exactly as follows:
+
+1. NEW MAINTENANCE RANGE
+Floor ₹X | Midpoint ₹Y | Ceiling ₹Z
+Change from base: [UP/DOWN] by ₹[amount] at midpoint
+
+2. FACTOR THAT CHANGED
+Factor name: [name]
+Direction: [UP/DOWN/NEUTRAL]
+Magnitude: [Small / Moderate / Significant]
+Precise reason tied to Section 144 BNSS: [explanation]
+
+3. EVIDENCE NEEDED BEFORE MAGISTRATE
+Document/testimony 1: [specific requirement]
+Document/testimony 2: [specific requirement]
+Document/testimony 3: [specific requirement]
+
+4. COMPARABLE CORPUS CASES
+[1–2 cases from corpus where a similar scenario was applied, with brief explanation]
+
+5. STRATEGIC IMPLICATION
+[One precise sentence for the advocate — what this scenario means tactically]`;
+
+  try {
+    const text = await claude(prompt, 1800);
+    document.getElementById('sim-out').textContent = text;
+    showRes('sim');
+  } catch(e) {
+    alert('Error: ' + e.message);
+  } finally {
+    load('sim', false);
+  }
+}
+
+// ═══════════════════════════════════════
+// PANEL 5 — SETTLEMENT BRIEF
+// ═══════════════════════════════════════
+async function runBrief() {
+  try { getKey(); } catch(e) { alert(e.message); return; }
+
+  const app     = document.getElementById('b-app').value || 'Applicant';
+  const resp    = document.getElementById('b-resp').value || 'Respondent';
+  const finout  = document.getElementById('b-finout').value;
+  const calcout = document.getElementById('b-calcout').value;
+  const extra   = document.getElementById('b-extra').value;
+
+  if (!finout.trim() && !calcout.trim()) {
+    alert('Please paste at least one tool output to generate a brief.');
+    return;
+  }
+
+  hideRes('brief');
+  load('brief', true);
+
+  const corpus = corpusText();
+  const today  = new Date().toLocaleDateString('en-IN', {
+    day: '2-digit', month: 'long', year: 'numeric'
+  });
+
+  const prompt = `${BNSS_CONTEXT}
+
+CORPUS OF CASES:
+${corpus}
+
+Generate a professional neutral settlement brief in the format below. Use ━━━ as separators exactly as shown.
+
+PARTIES:
+Applicant: ${app}
+Respondent: ${resp}
+Date: ${today}
+
+FINANCIAL ANALYSIS:
+${finout || '[Not provided]'}
+
+MAINTENANCE ANALYSIS:
+${calcout || '[Not provided]'}
+
+ADDITIONAL CONTEXT:
+${extra || 'None'}
+
+Format output EXACTLY as follows:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FINSIGHT LEGAL — SETTLEMENT BRIEF
+Section 144 BNSS Maintenance Proceedings
+Confidential · For mediation use only
+${today}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SECTION 1 — CASE SNAPSHOT
+[Parties, applicable provision (Section 144 BNSS), date, neutral disclaimer]
+
+SECTION 2 — FINANCIAL PROFILE
+[Declared incomes · Estimated actual band · Standard of living · Top 3 financial flags]
+
+SECTION 3 — MAINTENANCE RANGE
+Interim: Floor — Midpoint — Ceiling
+Permanent: Floor — Midpoint — Ceiling
+[3 most significant case-specific Section 144 BNSS factors]
+
+SECTION 4 — COMPARABLE PRECEDENTS
+| Case | Court | Year | Key Facts | Award |
+[3 rows maximum from corpus, formatted as table]
+
+SECTION 5 — RECOMMENDED SETTLEMENT ZONE
+[One neutral paragraph. Neither party favoured. Reference to Section 144 BNSS standard.]
+
+SECTION 6 — NEXT STEPS
+Applicant's advocate:
+• [action point 1]
+• [action point 2]
+• [action point 3]
+
+Respondent's advocate:
+• [action point 1]
+• [action point 2]
+• [action point 3]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DISCLAIMER: Prepared by FinSight Legal AI for qualified advocates. Decision-support only. Not legal advice. All figures are indicative and based on reported precedents. The advocate remains responsible for all advice given.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
+
+  try {
+    const text = await claude(prompt, 2200);
+    document.getElementById('brief-out').textContent = text;
+    showRes('brief');
+  } catch(e) {
+    alert('Error: ' + e.message);
+  } finally {
+    load('brief', false);
+  }
+}
+
+// ═══════════════════════════════════════
+// XSS escape helper
+// ═══════════════════════════════════════
+function esc(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
